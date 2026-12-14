@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="navyGrad" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2D59" />
+      <stop offset="100%" stop-color="#061630" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7CC45" />
+      <stop offset="50%" stop-color="#F2BA1D" />
+      <stop offset="100%" stop-color="#D99B08" />
+    </linearGradient>
+  </defs>
+  <!-- Outer Gold Ring & Navy Seal -->
+  <circle cx="64" cy="64" r="61" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="5" />
+  <circle cx="64" cy="64" r="53" stroke="#F2BA1D" stroke-opacity="0.28" stroke-width="1.2" />
+
+  <!-- Subtle School Architecture Silhouette -->
+  <g opacity="0.22" fill="#93C5FD">
+    <rect x="28" y="34" width="72" height="34" rx="3" />
+    <rect x="35" y="40" width="12" height="16" rx="1.5" fill="#061630" />
+    <rect x="52" y="40" width="24" height="16" rx="1.5" fill="#061630" />
+    <rect x="81" y="40" width="12" height="16" rx="1.5" fill="#061630" />
+  </g>
+
+  <!-- Graduation Cap -->
+  <path d="M64 24L92 36L64 48L36 36L64 24Z" fill="#FFFFFF" />
+  <path d="M47 42.5V52.5C47 56.2 54.6 59.5 64 59.5C73.4 59.5 81 56.2 81 52.5V42.5L64 49.8L47 42.5Z" fill="#E2E8F0" />
+  <path d="M87 38.2V52" stroke="#F2BA1D" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="87" cy="53.5" r="2.5" fill="#F2BA1D" />
+
+  <!-- Open Book -->
+  <path d="M64 68C55 62.5 42.5 62 32 65.5V82C42.5 78.5 55 79 64 84.5C73 79 85.5 78.5 96 82V65.5C85.5 62 73 62.5 64 68Z" fill="#FFFFFF" />
+  <path d="M64 68V84.5" stroke="#0A1E3D" stroke-width="2" stroke-linecap="round" />
+  <path d="M38 71.5C45.5 69.5 53.5 70 59.5 73" stroke="#0F2D59" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M90 71.5C82.5 69.5 74.5 70 68.5 73" stroke="#0F2D59" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round" />
+
+  <!-- Golden Laurel Leaves -->
+  <g fill="#F2BA1D">
+    <path d="M24 78C20 74 19 69 21 65C25 68 27 73 24 78Z" />
+    <path d="M28 84C23 82 20 78 21 74C25 75 29 79 28 84Z" />
+    <path d="M34 88C29 88 25 86 24 82C28 81 33 83 34 88Z" />
+    <path d="M104 78C108 74 109 69 107 65C103 68 101 73 104 78Z" />
+    <path d="M100 84C105 82 108 78 107 74C103 75 99 79 100 84Z" />
+    <path d="M94 88C99 88 103 86 104 82C100 81 95 83 94 88Z" />
+  </g>
+
+  <!-- 131-IDUM Crest Text -->
+  <text x="64" y="103" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="0.6">131-IDUM</text>
+  <rect x="42" y="107.5" width="44" height="2.4" rx="1.2" fill="#F2BA1D" />
+</svg>

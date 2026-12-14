@@ -1,0 +1,298 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+/* Single source of truth for design tokens (dark default) */
+:root {
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --bg: #07152F;
+  --bg-deep: #040B1B;
+  --bg-elev: #0A1B3D;
+  --surface: #0E2247;
+  --surface-2: #142D5C;
+  --border: rgba(248, 250, 252, 0.12);
+  --text: #F8FAFC;
+  --text-muted: #A3B3CE;
+  --accent: #F5B916;
+  --accent-hover: #FFD24C;
+  --accent-contrast: #07152F;
+  --ring: #F5B916;
+  --shadow-1: 0 2px 10px rgba(2, 8, 20, 0.36);
+  --shadow-2: 0 20px 48px rgba(2, 8, 20, 0.56);
+  --header-bg: #07152F;
+  --backdrop-bg: rgba(3, 9, 23, 0.76);
+  --card-scrim-start: rgba(3, 9, 23, 0.64);
+  --card-scrim-mid: rgba(3, 9, 23, 0.14);
+  --grid-line: rgba(248, 250, 252, 0.035);
+
+  /* Glass navbar & dual-mode Hero interior tokens (Dark) */
+  --nav-glass-bg: rgba(7, 21, 47, 0.80);
+  --nav-glass-border: rgba(255, 255, 255, 0.15);
+  --nav-ctrl-bg: rgba(255, 255, 255, 0.10);
+  --nav-ctrl-hover: rgba(255, 255, 255, 0.18);
+  --nav-ctrl-border: rgba(255, 255, 255, 0.16);
+
+  --hero-overlay-x: linear-gradient(
+    90deg,
+    rgba(7, 21, 47, 0.82) 0%,
+    rgba(7, 21, 47, 0.62) 34%,
+    rgba(7, 21, 47, 0.20) 58%,
+    rgba(7, 21, 47, 0.04) 84%,
+    rgba(7, 21, 47, 0.08) 100%
+  );
+  --hero-overlay-y: linear-gradient(
+    180deg,
+    rgba(7, 21, 47, 0.20) 0%,
+    rgba(7, 21, 47, 0.03) 26%,
+    rgba(7, 21, 47, 0.03) 76%,
+    rgba(7, 21, 47, 0.36) 100%
+  );
+  --hero-text: #FFFFFF;
+  --hero-subtext: rgba(241, 245, 249, 0.96);
+  --hero-author: #CBD5E1;
+  --hero-kicker: #F5B916;
+  --hero-highlight: #F5B916;
+  --hero-chip-bg: rgba(7, 21, 47, 0.58);
+  --hero-chip-hover: rgba(7, 21, 47, 0.84);
+  --hero-chip-border: rgba(255, 255, 255, 0.24);
+  --hero-chip-icon: #F5B916;
+  --hero-card-border: rgba(255, 255, 255, 0.22);
+  --hero-panel-bg: rgba(7, 21, 47, 0.76);
+  --hero-panel-border: rgba(255, 255, 255, 0.18);
+  --hero-panel-text: #FFFFFF;
+  --hero-panel-sub: rgba(226, 232, 240, 0.94);
+
+  color-scheme: dark;
+}
+
+/* Light theme token overrides: warm cream canvas, white cards, dark ink, sunlit open interior */
+html[data-theme="light"] {
+  --bg: #FAF8F4;
+  --bg-deep: #F3EFE6;
+  --bg-elev: #F2EEE4;
+  --surface: #FFFFFF;
+  --surface-2: #F6F3EB;
+  --border: rgba(15, 23, 42, 0.10);
+  --text: #0F172A;
+  --text-muted: #475569;
+  --accent: #B47400;
+  --accent-hover: #976100;
+  --accent-contrast: #FFFFFF;
+  --ring: #B47400;
+  --shadow-1: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-2: 0 20px 44px rgba(15, 23, 42, 0.14);
+  --header-bg: #FAF8F4;
+  --backdrop-bg: rgba(15, 23, 42, 0.50);
+  --card-scrim-start: rgba(15, 23, 42, 0.56);
+  --card-scrim-mid: rgba(15, 23, 42, 0.10);
+  --grid-line: rgba(15, 23, 42, 0.03);
+
+  /* Glass navbar & dual-mode Hero interior tokens (Light) */
+  --nav-glass-bg: rgba(255, 255, 255, 0.84);
+  --nav-glass-border: rgba(15, 23, 42, 0.10);
+  --nav-ctrl-bg: rgba(15, 23, 42, 0.05);
+  --nav-ctrl-hover: rgba(15, 23, 42, 0.10);
+  --nav-ctrl-border: rgba(15, 23, 42, 0.12);
+
+  --hero-overlay-x: linear-gradient(
+    90deg,
+    rgba(250, 248, 244, 0.88) 0%,
+    rgba(250, 248, 244, 0.72) 34%,
+    rgba(250, 248, 244, 0.22) 58%,
+    rgba(250, 248, 244, 0.02) 84%,
+    rgba(250, 248, 244, 0.00) 100%
+  );
+  --hero-overlay-y: linear-gradient(
+    180deg,
+    rgba(250, 248, 244, 0.18) 0%,
+    rgba(250, 248, 244, 0.02) 26%,
+    rgba(250, 248, 244, 0.02) 78%,
+    rgba(250, 248, 244, 0.36) 100%
+  );
+  --hero-text: #07152F;
+  --hero-subtext: #1E293B;
+  --hero-author: #475569;
+  --hero-kicker: #9A6300;
+  --hero-highlight: #B47400;
+  --hero-chip-bg: rgba(255, 255, 255, 0.86);
+  --hero-chip-hover: #FFFFFF;
+  --hero-chip-border: rgba(7, 21, 47, 0.16);
+  --hero-chip-icon: #B47400;
+  --hero-card-border: rgba(255, 255, 255, 0.78);
+  --hero-panel-bg: rgba(255, 255, 255, 0.88);
+  --hero-panel-border: rgba(7, 21, 47, 0.12);
+  --hero-panel-text: #07152F;
+  --hero-panel-sub: #334155;
+
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Crisp 131-IDUM page background surface */
+.idum-page-surface {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+}
+
+.idum-hero-scrim-x {
+  background-image: var(--hero-overlay-x);
+}
+
+.idum-hero-scrim-y {
+  background-image: var(--hero-overlay-y);
+}
+
+.idum-photo-card-scrim {
+  background-image: linear-gradient(
+    to top,
+    rgba(7, 21, 47, 0.90) 0%,
+    rgba(7, 21, 47, 0.50) 40%,
+    rgba(7, 21, 47, 0.14) 64%,
+    rgba(7, 21, 47, 0.00) 82%
+  );
+}
+
+/* Unified surface & interactive primitives */
+.ui-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-1);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.ui-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.ui-card-interactive:active {
+  transform: scale(0.99);
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-in {
+  animation: heroFadeUp 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-delay-1 {
+  animation: heroFadeUp 320ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+}
+
+.animate-hero-delay-2 {
+  animation: heroFadeUp 320ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal-in {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-in.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-in,
+  .animate-hero-delay-1,
+  .animate-hero-delay-2,
+  .animate-drawer-in {
+    animation: none !important;
+  }
+
+  .reveal-in,
+  .reveal-in.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ui-card,
+  .ui-card-interactive:hover,
+  .ui-card-interactive:active {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+

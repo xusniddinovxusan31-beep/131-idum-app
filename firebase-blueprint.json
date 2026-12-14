@@ -1,0 +1,2393 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "Admin Record",
+      "description": "Trusted marker document for school administrators.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "User Account",
+      "description": "Private user account profile containing authentication role, approval status, and personal identifiers.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "lastName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "login": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "teacher", "admin", "inspector", "parent"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "classId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "className": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "telegram": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "phoneVisibility": {
+          "type": "string",
+          "enum": ["public", "staff_only", "private"]
+        },
+        "telegramVisibility": {
+          "type": "string",
+          "enum": ["public", "staff_only", "private"]
+        },
+        "interestsAndClubs": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "preparingSubjects": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "targetUniversity": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "careerInterests": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "rejectionReason": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "childStudentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "childStudentName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "childClassId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "childClassName": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "firstName", "lastName", "login", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "TeacherInvite": {
+      "title": "Staff Invite",
+      "description": "Pre-authorized teacher or prevention inspector invitation keyed by normalized email for Google Sign-In provisioning.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "lastName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["teacher", "inspector"]
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "telegram": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "classIds": {
+          "type": "array"
+        },
+        "claimedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "firstName", "lastName", "subject", "createdAt"]
+    },
+    "PublicClass": {
+      "title": "Public Class Option",
+      "description": "Non-PII class directory entry used during student registration.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "gradeLevel": {
+          "type": "number"
+        },
+        "isActive": {
+          "type": "boolean"
+        }
+      },
+      "required": ["id", "name", "gradeLevel", "isActive"]
+    },
+    "SchoolClass": {
+      "title": "School Class",
+      "description": "Dynamic school class with homeroom teacher and assigned subject teachers.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "gradeLevel": {
+          "type": "number"
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "room": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "homeroomTeacherId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "homeroomTeacherName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "teacherIds": {
+          "type": "array"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "gradeLevel", "academicYear", "teacherIds", "isActive", "createdAt", "updatedAt"]
+    },
+    "TeacherPublic": {
+      "title": "Teacher Public Profile",
+      "description": "Publicly visible non-PII teacher directory entry with subject and Telegram contact.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "lastName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "telegram": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "classIds": {
+          "type": "array"
+        },
+        "homeroomClassId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "firstName", "lastName", "subject", "classIds", "isActive", "updatedAt"]
+    },
+    "StudentRoster": {
+      "title": "Student Roster Entry",
+      "description": "Non-PII academic roster record for a student, synced with class teachers.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "lastName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "teacherIds": {
+          "type": "array"
+        },
+        "homeroomTeacherId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "activeRedFlags": {
+          "type": "number"
+        },
+        "consecutiveZeros": {
+          "type": "number"
+        },
+        "orderNumber": {
+          "type": "number"
+        },
+        "accountStatus": {
+          "type": "string",
+          "enum": ["unregistered", "pending", "linked"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "firstName", "lastName", "classId", "className", "status", "teacherIds", "activeRedFlags", "consecutiveZeros", "updatedAt"]
+    },
+    "ScheduleEntry": {
+      "title": "Class Schedule Entry",
+      "description": "Single lesson slot in a class weekly timetable.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "dayOfWeek": {
+          "type": "number"
+        },
+        "lessonOrder": {
+          "type": "number"
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 10
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 10
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "teacherId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "room": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "homework": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "classId", "className", "dayOfWeek", "lessonOrder", "startTime", "endTime", "subject", "teacherName", "room", "isPublished", "createdAt", "updatedAt"]
+    },
+    "GradeRecord": {
+      "title": "Grade and Participation Record",
+      "description": "Lesson participation score (0-5) recorded by a teacher for a student.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "homeroomTeacherId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "score": {
+          "type": "number"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "lessonOrder": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "source": {
+          "type": "string",
+          "enum": ["manual", "online_test"]
+        },
+        "testId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "appealed", "revised"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "studentId", "studentName", "classId", "className", "subject", "teacherId", "teacherName", "score", "date", "lessonOrder", "status", "createdAt", "updatedAt"]
+    },
+    "BehaviorLog": {
+      "title": "Behavior Log",
+      "description": "Student behavior warning or commendation recorded by a teacher.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "homeroomTeacherId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["warning", "red_flag", "positive"]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "date": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "appealed", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "studentId", "studentName", "classId", "className", "teacherId", "teacherName", "severity", "reason", "date", "status", "createdAt", "updatedAt"]
+    },
+    "AppealRecord": {
+      "title": "Student Appeal",
+      "description": "Appeal submitted by a student against a grade or behavior mark.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["grade", "behavior"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "resolutionNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "resolvedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "studentId", "studentName", "classId", "className", "targetType", "targetId", "targetSummary", "teacherId", "teacherName", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "Notification",
+      "description": "System alert sent to school psychologist, prevention inspector, homeroom teacher, admin, or student.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientRole": {
+          "type": "string",
+          "enum": ["admin", "psychologist", "homeroom_teacher", "teacher", "student", "inspector", "parent"]
+        },
+        "recipientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "type": {
+          "type": "string",
+          "enum": ["red_flag_alert", "zero_streak_alert", "appeal_created", "appeal_resolved", "student_pending", "parent_pending", "excuse_submitted", "excuse_resolved", "inspector_case_forwarded", "class_announcement", "homework_assigned"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "classId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "className": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "recipientRole", "recipientId", "type", "title", "message", "isRead", "createdBy", "createdAt"]
+    },
+    "InspectorCase": {
+      "title": "Prevention Inspector Case",
+      "description": "3-red-flag escalation case reviewed by a school official before being forwarded to the prevention inspector.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "redFlagCount": {
+          "type": "number"
+        },
+        "triggerReason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending_review", "forwarded_to_inspector", "in_progress", "closed", "dismissed"]
+        },
+        "officialNote": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "verifiedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "verifiedByName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "inspectorUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "inspectorName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "studentId", "studentName", "classId", "className", "redFlagCount", "triggerReason", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "InspectorAction": {
+      "title": "Prevention Inspector Action",
+      "description": "Immutable log of measures taken by the prevention inspector on an approved case.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "caseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "inspectorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "inspectorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "actionType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "caseId", "studentId", "studentName", "className", "inspectorUid", "inspectorName", "actionType", "notes", "createdAt"]
+    },
+    "SchoolSettings": {
+      "title": "School Settings",
+      "description": "Platform configuration managed by school administrators.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "redFlagThreshold": {
+          "type": "number"
+        },
+        "zeroStreakThreshold": {
+          "type": "number"
+        },
+        "seededClasses": {
+          "type": "array"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "schoolName", "academicYear", "redFlagThreshold", "zeroStreakThreshold", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "description": "Immutable history log of grades, behavior marks, appeals, classes, schedules, inspector actions, and user changes.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "actorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "actorRole": {
+          "type": "string",
+          "enum": ["student", "teacher", "admin", "inspector"]
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "entityType": {
+          "type": "string",
+          "enum": ["grade", "behavior", "appeal", "class", "schedule", "user", "inspector_case", "settings", "event", "attendance", "news", "profile", "excuse", "club", "trust_box", "reward", "homework", "online_test", "announcement", "certificate", "library", "consultation", "class_story", "lesson_plan", "daily_question", "milliy_sertifikat", "mentoring"]
+        },
+        "entityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "classId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "actorId", "actorName", "actorRole", "action", "entityType", "entityId", "details", "createdAt"]
+    },
+    "StudentRanking": {
+      "title": "Student Ranking Summary",
+      "description": "Non-PII aggregated grade average summary per active student for class and school-wide ranking.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "lastName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "averageScore": {
+          "type": "number"
+        },
+        "totalScoreSum": {
+          "type": "number"
+        },
+        "gradesCount": {
+          "type": "number"
+        },
+        "subjectStats": {
+          "type": "object"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["studentId", "firstName", "lastName", "classId", "className", "averageScore", "totalScoreSum", "gradesCount", "isActive", "updatedAt"]
+    },
+    "SchoolEvent": {
+      "title": "School Event or Competition",
+      "description": "School event or competition managed by admin with total and per-class participant capacity limits.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2500
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300000
+        },
+        "date": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "time": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "totalCapacity": {
+          "type": "number"
+        },
+        "perClassLimit": {
+          "type": "number"
+        },
+        "registeredCount": {
+          "type": "number"
+        },
+        "classCounts": {
+          "type": "object"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "description", "date", "time", "location", "totalCapacity", "perClassLimit", "registeredCount", "classCounts", "isPublished", "createdBy", "createdAt", "updatedAt"]
+    },
+    "EventRegistration": {
+      "title": "Event Registration",
+      "description": "Single unique student registration record for a school event, keyed as {eventId}_{studentId}.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "eventId", "eventTitle", "studentId", "studentName", "classId", "className", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "Student Attendance Record",
+      "description": "Daily attendance status (present, absent, excused) per student keyed by {date}_{studentId}, recorded by homeroom teachers or administrators.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "lessonOrder": {
+          "type": "number"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["present", "absent", "excused"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "recordedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recordedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "homeroomTeacherId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "studentId", "studentName", "classId", "className", "date", "status", "recordedBy", "recordedByName", "createdAt", "updatedAt"]
+    },
+    "SchoolNews": {
+      "title": "School News Article",
+      "description": "Official school announcement or news post with image and article body.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300000
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "publishedDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "content", "category", "publishedDate", "authorId", "authorName", "isPublished", "createdAt", "updatedAt"]
+    },
+    "UserProfileDirectory": {
+      "title": "User Profile Directory",
+      "description": "School directory profile view containing non-private profile fields and privacy-filtered contacts for approved users.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "lastName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "teacher", "admin", "inspector"]
+        },
+        "classId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "className": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "publicPhone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "publicTelegram": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "phoneVisibility": {
+          "type": "string",
+          "enum": ["public", "staff_only", "private"]
+        },
+        "telegramVisibility": {
+          "type": "string",
+          "enum": ["public", "staff_only", "private"]
+        },
+        "interestsAndClubs": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "preparingSubjects": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "targetUniversity": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "careerInterests": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "firstName", "lastName", "role", "isActive", "updatedAt"]
+    },
+    "StaffContact": {
+      "title": "Staff Contact Record",
+      "description": "Contact information shared with teachers, inspectors, and administrators based on user privacy preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "telegram": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "phoneVisibility": {
+          "type": "string",
+          "enum": ["public", "staff_only", "private"]
+        },
+        "telegramVisibility": {
+          "type": "string",
+          "enum": ["public", "staff_only", "private"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "PasswordResetRequest": {
+      "title": "Password Reset Request",
+      "description": "User-submitted password recovery request routed to school administrators or SMS/email reset flow.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "teacher", "admin", "inspector"]
+        },
+        "identifier": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "contactPhone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "method": {
+          "type": "string",
+          "enum": ["admin", "sms"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "resolved", "rejected"]
+        },
+        "resolutionNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "resolvedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "role", "identifier", "method", "status", "createdAt", "updatedAt"]
+    },
+    "ParentExcuseRequest": {
+      "title": "Parent Excuse Request",
+      "description": "Absence excuse note / medical certificate (spravka) submitted by a parent to the homeroom teacher.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "parentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "parentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "homeroomTeacherId": { "type": "string", "maxLength": 128 },
+        "dateFrom": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "dateTo": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "reasonCategory": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reasonText": { "type": "string", "minLength": 3, "maxLength": 600 },
+        "attachmentNote": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "teacherNote": { "type": "string", "maxLength": 400 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "reviewedByName": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "parentId", "parentName", "studentId", "studentName", "classId", "className", "dateFrom", "dateTo", "reasonCategory", "reasonText", "status", "createdAt", "updatedAt"]
+    },
+    "LibraryReadRecord": {
+      "title": "Library Read Record",
+      "description": "Tracks books opened/read by students in E-Kutubxona for reader badges and coin rewards.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "quizScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "bookId", "bookTitle", "studentId", "studentName", "createdAt"]
+    },
+    "ClubEnrollment": {
+      "title": "Club Enrollment",
+      "description": "Student enrollment record for extracurricular school clubs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clubId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clubName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "clubId", "clubName", "studentId", "studentName", "classId", "className", "createdAt"]
+    },
+    "TrustBoxMessage": {
+      "title": "Trust Box Message",
+      "description": "Confidential or anonymous message sent by a student to the school psychologist, director, or prevention inspector.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isAnonymous": { "type": "boolean" },
+        "senderDisplayName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "className": { "type": "string", "maxLength": 40 },
+        "recipientRole": { "type": "string", "enum": ["psychologist", "director", "inspector"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "in_review", "resolved"] },
+        "replyText": { "type": "string", "maxLength": 1000 },
+        "repliedByName": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderUid", "isAnonymous", "senderDisplayName", "recipientRole", "category", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "RewardRedemption": {
+      "title": "Reward Redemption",
+      "description": "Student redemption order in the IDUM Coin rewards shop.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rewardId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rewardTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "costCoins": { "type": "number" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "status": { "type": "string", "enum": ["pending", "fulfilled", "cancelled"] },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "rewardId", "rewardTitle", "costCoins", "studentId", "studentName", "classId", "className", "status", "createdAt", "updatedAt"]
+    },
+    "HomeworkItem": {
+      "title": "Homework and Lesson Material",
+      "description": "Homework assignment with deadline, optional notes/slides URL, and optional 3-5 quiz questions assigned by a subject teacher.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "lessonOrder": { "type": "number" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "dueDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "materialTitle": { "type": "string", "maxLength": 160 },
+        "materialUrl": { "type": "string", "maxLength": 500 },
+        "questions": { "type": "array" },
+        "coinReward": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "classId", "className", "subject", "teacherId", "teacherName", "title", "description", "dueDate", "isPublished", "createdAt", "updatedAt"]
+    },
+    "HomeworkCompletion": {
+      "title": "Homework Completion",
+      "description": "Student completion status, quiz attempt, and teacher review for a homework assignment keyed as {homeworkId}_{studentId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "homeworkId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["submitted", "approved", "revision_requested"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "selectedAnswers": { "type": "array" },
+        "quizCorrectCount": { "type": "number" },
+        "quizTotalQuestions": { "type": "number" },
+        "coinsAwarded": { "type": "number" },
+        "teacherFeedback": { "type": "string", "maxLength": 400 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "reviewedByName": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "homeworkId", "classId", "studentId", "studentName", "teacherId", "completed", "createdAt", "updatedAt"]
+    },
+    "OnlineTest": {
+      "title": "Quick Online Test",
+      "description": "Multiple-choice online quiz (5-10 questions) created by a teacher with auto-grading and IDUM Coin rewards.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "homeroomTeacherId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 600 },
+        "durationMinutes": { "type": "number" },
+        "coinReward": { "type": "number" },
+        "questionsCount": { "type": "number" },
+        "questions": { "type": "array" },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "classId", "className", "subject", "teacherId", "teacherName", "title", "durationMinutes", "coinReward", "questionsCount", "questions", "isPublished", "createdAt", "updatedAt"]
+    },
+    "OnlineTestSubmission": {
+      "title": "Online Test Submission",
+      "description": "Student quiz submission keyed by {testId}_{studentId} with auto-calculated score and coins earned.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "testId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "testTitle": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "selectedAnswers": { "type": "array" },
+        "correctCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "percentage": { "type": "number" },
+        "score": { "type": "number" },
+        "coinsEarned": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "testId", "testTitle", "classId", "className", "subject", "teacherId", "studentId", "studentName", "selectedAnswers", "correctCount", "totalQuestions", "percentage", "score", "coinsEarned", "createdAt"]
+    },
+    "ClassAnnouncement": {
+      "title": "Homeroom Class Announcement",
+      "description": "Broadcast announcement sent by a homeroom teacher to all parents and students of their class.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 3, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "classId", "className", "teacherId", "teacherName", "category", "title", "message", "createdAt", "updatedAt"]
+    },
+    "AnnouncementRead": {
+      "title": "Announcement Read Receipt",
+      "description": "Parent read confirmation for a homeroom class announcement keyed by {announcementId}_{parentId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "announcementId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "parentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "parentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "announcementId", "classId", "teacherId", "parentId", "parentName", "studentId", "studentName", "createdAt"]
+    },
+    "StudentCertificate": {
+      "title": "Student Olympiad Achievement and Certificate",
+      "description": "Olympiad achievement or academic certificate stored in a student's portfolio.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "olympiadLevel": { "type": "string", "enum": ["Maktab", "Tuman", "Shahar / Viloyat", "Respublika", "Xalqaro"] },
+        "place": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "issuedDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "issuer": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "certificateNumber": { "type": "string", "maxLength": 80 },
+        "verifiedByStaff": { "type": "boolean" },
+        "verifiedByName": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "studentName", "classId", "className", "title", "subject", "olympiadLevel", "place", "issuedDate", "issuer", "verifiedByStaff", "createdAt", "updatedAt"]
+    },
+    "LibraryBook": {
+      "title": "E-Library PDF Book",
+      "description": "Digital library book in PDF format managed by school administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "author": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["textbook", "fiction", "olympiad"] },
+        "gradeLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "pdfUrl": { "type": "string", "minLength": 8, "maxLength": 920000 },
+        "pagesCount": { "type": "number" },
+        "chaptersSummary": { "type": "array" },
+        "quizQuestions": { "type": "array" },
+        "totalCopies": { "type": "number" },
+        "reservedCount": { "type": "number" },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "fileSizeKb": { "type": "number" },
+        "sourceType": { "type": "string", "enum": ["upload", "url"] },
+        "isPublished": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdByName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "author", "category", "gradeLabel", "subject", "description", "pdfUrl", "pagesCount", "sourceType", "isPublished", "createdBy", "createdByName", "createdAt", "updatedAt"]
+    },
+    "LibraryReservation": {
+      "title": "Physical Library Book Reservation",
+      "description": "Tracks student physical copy reservations (Bron) and returns at the 131-IDUM school library.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "status": { "type": "string", "enum": ["reserved", "returned", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "bookId", "bookTitle", "studentId", "studentName", "classId", "className", "status", "createdAt", "updatedAt"]
+    },
+    "RewardItem": {
+      "title": "IDUM Coin Store Reward Item",
+      "description": "Gift or pass item available in the IDUM Coin store managed by school administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "costCoins": { "type": "number" },
+        "stock": { "type": "number" },
+        "category": { "type": "string", "enum": ["book", "gift", "pass", "certificate"] },
+        "iconName": { "type": "string", "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 300000 },
+        "isActive": { "type": "boolean" },
+        "lastRedemptionId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "costCoins", "stock", "category", "isActive", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ConsultationSlot": {
+      "title": "Teacher Support / Consultation Slot",
+      "description": "Weekly extra lesson or academic consultation slot published by a teacher with capacity limits.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "dayOfWeek": { "type": "number" },
+        "dayLabel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "startTime": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "endTime": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "room": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "topic": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "maxCapacity": { "type": "number" },
+        "bookedCount": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "teacherId", "teacherName", "subject", "dayOfWeek", "dayLabel", "date", "startTime", "endTime", "room", "topic", "maxCapacity", "bookedCount", "isPublished", "createdAt", "updatedAt"]
+    },
+    "ConsultationBooking": {
+      "title": "Student Consultation Booking",
+      "description": "Student seat reservation for a teacher consultation slot keyed as {slotId}_{studentId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slotId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "dayLabel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "startTime": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "endTime": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "room": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "topic": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "status": { "type": "string", "enum": ["booked", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slotId", "subject", "teacherId", "teacherName", "dayLabel", "date", "startTime", "endTime", "room", "topic", "studentId", "studentName", "classId", "className", "status", "createdAt", "updatedAt"]
+    },
+    "ClassStory": {
+      "title": "Class Life Story Post",
+      "description": "Class life post, photo update, or achievement shared by a teacher or administrator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "authorRole": { "type": "string", "enum": ["teacher", "admin"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "content": { "type": "string", "minLength": 3, "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 300000 },
+        "heartCount": { "type": "number" },
+        "clapCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "classId", "className", "authorId", "authorName", "authorRole", "category", "title", "content", "heartCount", "clapCount", "createdAt", "updatedAt"]
+    },
+    "ClassStoryReaction": {
+      "title": "Class Story Reaction",
+      "description": "Per-user heart and clap reactions for a class story keyed as {storyId}_{userId}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "userRole": { "type": "string", "enum": ["student", "teacher", "admin", "inspector", "parent"] },
+        "heart": { "type": "boolean" },
+        "clap": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "storyId", "classId", "userId", "userName", "userRole", "heart", "clap", "createdAt", "updatedAt"]
+    },
+    "ClassChatMessage": {
+      "title": "Class Group Chat Message",
+      "description": "Real-time group chat message scoped strictly to a single school class and its homeroom teacher.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "senderRole": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "replyToId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "replyToSenderName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "replyToPreview": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "classId", "className", "senderId", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "HomeroomChatMessage": {
+      "title": "Homeroom Teacher Private Chat Message",
+      "description": "Private 1-on-1 message between a student and their class homeroom teacher.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "senderRole": { "type": "string", "enum": ["student", "teacher"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "replyToId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "replyToSenderName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "replyToPreview": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "classId", "className", "studentId", "studentName", "teacherId", "teacherName", "senderId", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "ChatReadState": {
+      "title": "Chat Channel Read State",
+      "description": "Tracks the last read timestamp per user and chat channel keyed as {userId}_{channelKey}.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "channelKey": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lastReadAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "channelKey", "lastReadAt", "updatedAt"]
+    },
+    "LessonPlan": {
+      "title": "Official 45-Minute Lesson Plan",
+      "description": "Structured 6-stage 45-minute lesson plan created by a subject teacher with interactive methods.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "topic": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "lessonType": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "methods": { "type": "array" },
+        "objectives": { "type": "string", "maxLength": 1000 },
+        "equipment": { "type": "string", "maxLength": 400 },
+        "stages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "teacherId", "teacherName", "classId", "className", "subject", "date", "topic", "lessonType", "methods", "objectives", "equipment", "stages", "createdAt", "updatedAt"]
+    },
+    "DailyQuestionAnswer": {
+      "title": "Daily Question Answer",
+      "description": "Student answer record for the daily logic/subject question keyed as {date}_{studentId} awarding +5 IDUM Coin if correct.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "selectedIndex": { "type": "number" },
+        "isCorrect": { "type": "boolean" },
+        "coinsEarned": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "date", "questionId", "subject", "studentId", "studentName", "classId", "className", "selectedIndex", "isCorrect", "coinsEarned", "createdAt"]
+    },
+    "NewYearGameReward": {
+      "title": "New Year Game Reward",
+      "description": "10-minute New Year mini-game completion reward awarding +10 IDUM Coin once per deterministic sessionId.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "score": { "type": "number" },
+        "caughtCount": { "type": "number" },
+        "giftsCount": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "coinsEarned": { "type": "number" },
+        "startedAtMs": { "type": "number" },
+        "completedAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sessionId", "studentId", "studentName", "classId", "className", "score", "caughtCount", "giftsCount", "durationSeconds", "coinsEarned", "startedAtMs", "completedAtMs", "createdAt"]
+    },
+    "MilliySertifikatAttempt": {
+      "title": "Milliy Sertifikat Simulator Attempt",
+      "description": "Recorded exam simulator attempt for 9-11th grade core subjects with percentage and estimated 100-point scale score.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subject": { "type": "string", "enum": ["Matematika", "Fizika", "Ona tili", "Ingliz tili", "Informatika", "Kimyo", "Biologiya"] },
+        "correctCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "percentage": { "type": "number" },
+        "estimatedScore": { "type": "number" },
+        "gradeLevel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "durationSeconds": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "studentName", "classId", "className", "subject", "correctCount", "totalQuestions", "percentage", "estimatedScore", "gradeLevel", "durationSeconds", "createdAt"]
+    },
+    "MentorRequest": {
+      "title": "Peer Mentoring Help Request",
+      "description": "Academic help request posted by a student for peer mentors.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "requesterClassId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterClassName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "answered", "resolved"] },
+        "answersCount": { "type": "number" },
+        "acceptedAnswerId": { "type": "string", "maxLength": 128 },
+        "acceptedMentorId": { "type": "string", "maxLength": 128 },
+        "acceptedMentorName": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "requesterId", "requesterName", "requesterClassId", "requesterClassName", "subject", "title", "description", "status", "answersCount", "createdAt", "updatedAt"]
+    },
+    "MentorAnswer": {
+      "title": "Peer Mentor Solution Answer",
+      "description": "Helpful explanation submitted by a peer student mentor, earning +10 IDUM Coin and Mentor badge when accepted.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "mentorClassName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "content": { "type": "string", "minLength": 5, "maxLength": 2500 },
+        "isAccepted": { "type": "boolean" },
+        "coinsAwarded": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "requestId", "requesterId", "mentorId", "mentorName", "mentorClassName", "content", "isAccepted", "coinsAwarded", "createdAt", "updatedAt"]
+    },
+    "PublicStats": {
+      "title": "Public School Statistics",
+      "description": "Non-PII aggregate school counts displayed on the public homepage.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentsCount": { "type": "number" },
+        "teachersCount": { "type": "number" },
+        "classesCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentsCount", "teachersCount", "classesCount", "updatedAt"]
+    },
+    "MentorAiMessage": {
+      "title": "Mentor AI Chat Message",
+      "description": "Private per-user virtual tutor conversation message stored under users/{uid}/mentor_ai_messages.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 6000 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "sessionId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionTitle": { "type": "string", "maxLength": 120 },
+        "mode": { "type": "string", "enum": ["free", "subjects", "homework", "mentor", "quiz", "career"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "role", "text", "createdAt"]
+    },
+    "TelegramPost": {
+      "title": "Cached Telegram Channel Post",
+      "description": "Sanitized post synced from @chilonzor131_IDUMhayoti with optional admin achievement pin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "url": { "type": "string", "minLength": 8, "maxLength": 300 },
+        "datetime": { "type": "string", "minLength": 8, "maxLength": 40 },
+        "text": { "type": "string", "maxLength": 5000 },
+        "links": { "type": "array" },
+        "images": { "type": "array" },
+        "video": { "type": "string", "maxLength": 400 },
+        "views": { "type": "string", "maxLength": 40 },
+        "isAchievement": { "type": "boolean" },
+        "manualAchievement": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "fetchedAt": { "type": "string", "minLength": 8, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "url", "datetime", "text", "links", "images", "isAchievement", "isPublished", "fetchedAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator registry documents."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account profiles with roles and approval statuses."
+    },
+    "/user_profiles/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfileDirectory" },
+      "description": "Directory profile records readable by approved school members with privacy-filtered contacts."
+    },
+    "/staff_contacts/{uid}": {
+      "schema": { "$ref": "#/entities/StaffContact" },
+      "description": "Staff-only contact details readable by teachers, inspectors, administrators, and owner."
+    },
+    "/teacher_invites/{inviteKey}": {
+      "schema": { "$ref": "#/entities/TeacherInvite" },
+      "description": "Pre-authorized teacher or inspector invitations by email."
+    },
+    "/public_classes/{classId}": {
+      "schema": { "$ref": "#/entities/PublicClass" },
+      "description": "Publicly readable non-PII class list for registration."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/SchoolClass" },
+      "description": "School classes with homeroom teacher and assigned subject teachers."
+    },
+    "/teachers_public/{teacherUid}": {
+      "schema": { "$ref": "#/entities/TeacherPublic" },
+      "description": "Public directory of teachers and their Telegram addresses."
+    },
+    "/students_roster/{studentUid}": {
+      "schema": { "$ref": "#/entities/StudentRoster" },
+      "description": "Non-PII academic roster of students per class."
+    },
+    "/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ScheduleEntry" },
+      "description": "Class timetable entries managed inside Sinflar boshqaruvi."
+    },
+    "/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/GradeRecord" },
+      "description": "Lesson participation grades (0-5)."
+    },
+    "/behavior_logs/{logId}": {
+      "schema": { "$ref": "#/entities/BehaviorLog" },
+      "description": "Student behavior warnings, red flags, and positive marks."
+    },
+    "/appeals/{appealId}": {
+      "schema": { "$ref": "#/entities/AppealRecord" },
+      "description": "Student appeals against grades or behavior marks."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Automated alerts for psychologist, inspector, homeroom teachers, admin, and students."
+    },
+    "/inspector_cases/{caseId}": {
+      "schema": { "$ref": "#/entities/InspectorCase" },
+      "description": "3-red-flag escalation cases reviewed by school official before forwarding to prevention inspector."
+    },
+    "/inspector_actions/{actionId}": {
+      "schema": { "$ref": "#/entities/InspectorAction" },
+      "description": "Immutable log of actions taken by prevention inspector."
+    },
+    "/school_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SchoolSettings" },
+      "description": "School-wide configuration managed by admin."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit trail of all school record changes."
+    },
+    "/student_rankings/{studentUid}": {
+      "schema": { "$ref": "#/entities/StudentRanking" },
+      "description": "Aggregated non-PII student average scores for class and school rankings."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/SchoolEvent" },
+      "description": "School events and competitions with capacity and per-class limits."
+    },
+    "/event_registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/EventRegistration" },
+      "description": "Unique student event registrations keyed by {eventId}_{studentId}."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Student lesson attendance records (present, absent, excused)."
+    },
+    "/school_news/{newsId}": {
+      "schema": { "$ref": "#/entities/SchoolNews" },
+      "description": "Official school news posts managed by administrators."
+    },
+    "/password_reset_requests/{reqId}": {
+      "schema": { "$ref": "#/entities/PasswordResetRequest" },
+      "description": "Password reset requests submitted from login forms for admin or SMS/email follow-up."
+    },
+    "/parent_excuse_requests/{reqId}": {
+      "schema": { "$ref": "#/entities/ParentExcuseRequest" },
+      "description": "Parent-submitted absence excuse notes reviewed by homeroom teachers and admins."
+    },
+    "/library_books/{bookId}": {
+      "schema": { "$ref": "#/entities/LibraryBook" },
+      "description": "Digital library books in PDF format managed by administrators."
+    },
+    "/library_reads/{readId}": {
+      "schema": { "$ref": "#/entities/LibraryReadRecord" },
+      "description": "Books read by students in E-Kutubxona."
+    },
+    "/library_reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/LibraryReservation" },
+      "description": "Physical school library copy reservations keyed by {bookId}_{studentId}."
+    },
+    "/club_enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/ClubEnrollment" },
+      "description": "Student club registrations."
+    },
+    "/trust_box_messages/{msgId}": {
+      "schema": { "$ref": "#/entities/TrustBoxMessage" },
+      "description": "Student trust box messages to psychologist, director, and prevention inspector."
+    },
+    "/reward_redemptions/{redemptionId}": {
+      "schema": { "$ref": "#/entities/RewardRedemption" },
+      "description": "Student IDUM Coin reward redemptions."
+    },
+    "/homeworks/{homeworkId}": {
+      "schema": { "$ref": "#/entities/HomeworkItem" },
+      "description": "Class homework assignments and lesson notes/slide links."
+    },
+    "/homework_completions/{completionId}": {
+      "schema": { "$ref": "#/entities/HomeworkCompletion" },
+      "description": "Student completion status for assigned homework keyed by {homeworkId}_{studentId}."
+    },
+    "/online_tests/{testId}": {
+      "schema": { "$ref": "#/entities/OnlineTest" },
+      "description": "Quick online tests with multiple-choice questions created by teachers."
+    },
+    "/test_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/OnlineTestSubmission" },
+      "description": "Student online test submissions keyed by {testId}_{studentId}."
+    },
+    "/class_announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/ClassAnnouncement" },
+      "description": "Homeroom teacher broadcast announcements to class parents."
+    },
+    "/announcement_reads/{readId}": {
+      "schema": { "$ref": "#/entities/AnnouncementRead" },
+      "description": "Parent read receipts for class announcements keyed by {announcementId}_{parentId}."
+    },
+    "/student_certificates/{certId}": {
+      "schema": { "$ref": "#/entities/StudentCertificate" },
+      "description": "Student olympiad achievements and academic certificates portfolio."
+    },
+    "/reward_items/{rewardId}": {
+      "schema": { "$ref": "#/entities/RewardItem" },
+      "description": "Dynamic IDUM Coin store gifts and rewards managed by school administrators."
+    },
+    "/consultation_slots/{slotId}": {
+      "schema": { "$ref": "#/entities/ConsultationSlot" },
+      "description": "Extra support/consultation slots created by subject teachers."
+    },
+    "/consultation_bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/ConsultationBooking" },
+      "description": "Student bookings for teacher consultation slots keyed by {slotId}_{studentId}."
+    },
+    "/class_stories/{storyId}": {
+      "schema": { "$ref": "#/entities/ClassStory" },
+      "description": "Class life stories, updates, and event photos posted by teachers and admins."
+    },
+    "/class_story_reactions/{reactionId}": {
+      "schema": { "$ref": "#/entities/ClassStoryReaction" },
+      "description": "Student and parent reactions on class stories keyed by {storyId}_{userId}."
+    },
+    "/class_chat_messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ClassChatMessage" },
+      "description": "Class-scoped group chat messages accessible only to approved students and the homeroom teacher of that class."
+    },
+    "/homeroom_chat_messages/{msgId}": {
+      "schema": { "$ref": "#/entities/HomeroomChatMessage" },
+      "description": "Private 1-on-1 chat messages between a student and their class homeroom teacher."
+    },
+    "/chat_read_states/{stateId}": {
+      "schema": { "$ref": "#/entities/ChatReadState" },
+      "description": "Per-user unread tracking timestamps for chat channels keyed by {userId}_{channelKey}."
+    },
+    "/lesson_plans/{planId}": {
+      "schema": { "$ref": "#/entities/LessonPlan" },
+      "description": "Official 45-minute 6-stage lesson plans created and exported by subject teachers."
+    },
+    "/daily_question_answers/{answerId}": {
+      "schema": { "$ref": "#/entities/DailyQuestionAnswer" },
+      "description": "Student daily question answers keyed by {date}_{studentId} for +5 IDUM Coin rewards and weekly class rankings."
+    },
+    "/certificate_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/MilliySertifikatAttempt" },
+      "description": "Student Milliy Sertifikat simulator test attempts and score history."
+    },
+    "/mentor_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/MentorRequest" },
+      "description": "Peer mentoring help requests created by students."
+    },
+    "/mentor_answers/{answerId}": {
+      "schema": { "$ref": "#/entities/MentorAnswer" },
+      "description": "Peer mentor explanations submitted by students, earning +10 IDUM Coin and Mentor badge on acceptance."
+    },
+    "/public_stats/{statId}": {
+      "schema": { "$ref": "#/entities/PublicStats" },
+      "description": "Non-PII aggregate counts of active students, teachers, and classes for the public homepage."
+    },
+    "/users/{uid}/mentor_ai_messages/{msgId}": {
+      "schema": { "$ref": "#/entities/MentorAiMessage" },
+      "description": "Private per-user Mentor AI tutor messages isolated strictly to the owning authenticated user."
+    },
+    "/telegram_posts/{messageId}": {
+      "schema": { "$ref": "#/entities/TelegramPost" },
+      "description": "Cached Telegram posts from @chilonzor131_IDUMhayoti with optional admin achievement pin."
+    },
+    "/new_year_game_rewards/{rewardId}": {
+      "schema": { "$ref": "#/entities/NewYearGameReward" },
+      "description": "10-minute New Year mini-game session rewards (+10 IDUM Coin per verified completed session)."
+    }
+  }
+}

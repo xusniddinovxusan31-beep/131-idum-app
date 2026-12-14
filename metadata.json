@@ -1,0 +1,6 @@
+{
+  "name": "131-IDUM — Maktab Boshqaruvi Web-Platformasi",
+  "description": "131-sonli ixtisoslashtirilgan davlat umumta'lim maktabi uchun o'quvchilar, o'qituvchilar va ma'muriyat boshqaruv platformasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
